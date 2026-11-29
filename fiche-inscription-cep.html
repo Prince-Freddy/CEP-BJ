@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche d'inscription à l'examen du CEP au Bj by PFred</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#e5e5e5;font-family:Arial,Helvetica,sans-serif;color:#000}
+  .toolbar{max-width:794px;margin:12px auto;padding:10px 14px;background:#fff;border-radius:8px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:14px}
+  .toolbar label{cursor:pointer}
+  .toolbar button{padding:7px 14px;border:0;border-radius:6px;background:#1f6f3f;color:#fff;cursor:pointer;font-size:14px}
+  .page{width:794px;max-width:100%;margin:0 auto 20px;background:#fff;padding:30px 40px 24px;position:relative;overflow:hidden}
+
+  /* En-tête */
+  .flag{width:275px;height:4px;margin:0 0 12px 280px;background:linear-gradient(90deg,#008751 0 33.3%,#fcd116 33.3% 66.6%,#e8112d 66.6%)}
+  .head{display:flex;justify-content:space-between;align-items:flex-start;height:78px}
+  .arms{width:105px;height:62px;margin-top:6px;border:0;font-size:9px;color:#888;display:flex;align-items:center;justify-content:center;text-align:center}
+  .arms img{max-width:100%;max-height:100%}
+  .ministere{font-weight:bold;font-size:11px;letter-spacing:1.2px;line-height:14px;margin-left:-40px;margin-top:-4px}
+  .ministere .bar3{height:4px;width:200px;margin:3px 0;background:linear-gradient(90deg,#008751 0 33.3%,#fcd116 33.3% 66.6%,#e8112d 66.6%)}
+  .contact{font-weight:bold;font-size:9.5px;letter-spacing:1px;line-height:14px;margin-top:6px}
+  .dir{display:flex;justify-content:space-between;margin-top:2px}
+  .dir .left{width:300px;font-family:"Brush Script MT","Segoe Script",cursive;font-style:italic;font-size:13px;line-height:24px;text-align:center;color:#444}
+  .dir .left input{width:75px}
+  .dir .title{width:390px;text-align:center}
+  .title h1{font-size:18.5px;line-height:28px;margin:0;font-weight:bold;color:#222}
+  .title .opt{font-family:"Times New Roman",serif;font-size:14.5px;margin-top:2px}
+  .title .opt small{font-size:14px;display:block}
+
+  /* Champs */
+  .f{display:flex;align-items:baseline;gap:4px;line-height:22px}
+  .f b{font-family:"Arial Narrow",Arial,sans-serif;font-stretch:condensed;font-size:14.5px;text-decoration:underline;white-space:nowrap;letter-spacing:-.3px}
+  .f.plain b{text-decoration:none}
+  input[type=text],input[type=tel],input[type=date]{flex:1;min-width:0;border:0;border-bottom:1px dotted #000;background:transparent;font:13px Arial,sans-serif;padding:0 2px;height:18px;border-radius:0;outline:none}
+  input[type=text]:focus,input[type=tel]:focus,input[type=date]:focus{background:#fffbe0}
+  input:disabled{color:#000;cursor:not-allowed;background:transparent}
+  .sc{display:flex;justify-content:flex-end;margin:8px 0 6px;padding-right:20px}
+  .sc div{width:380px}
+  .sc .f b{text-decoration:none;font-family:Arial;font-stretch:normal;font-size:14px}
+
+  .box1{border:2px solid #000;border-radius:40px 40px 20px 20px;padding:8px 18px 8px 18px;margin:0 -8px;height:168px}
+  .box1 h2,.box2 h2{text-align:center;font-family:"Arial Narrow",Arial;font-stretch:condensed;font-size:15px;margin:0 0 2px;font-weight:bold}
+  .box2{border:2px solid #000;border-radius:60px 60px 60px 60px;padding:10px 30px 14px 38px;margin:12px -4px 0;position:relative;height:540px}
+  .box2 .f{position:relative}
+  .row2{display:flex;gap:10px}
+  .sq{width:28px;height:18px;border:1.6px solid #000;appearance:none;-webkit-appearance:none;background:#fff;cursor:pointer;margin:0;position:relative}
+  .sq:checked::after{content:"✕";position:absolute;inset:-3px 0 0 0;text-align:center;font-size:15px;line-height:20px}
+  .sq:disabled{cursor:not-allowed}
+  small.n{font-size:9.5px;color:#222}
+  .photo{position:absolute;right:30px;top:178px;width:128px;height:178px;border:1.6px solid #000;font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;text-align:center}
+  .photo img{width:100%;height:100%;object-fit:cover}
+  .etab{border:1.6px solid #000;width:390px;height:104px;margin:8px 0 0 28px;padding:6px 12px}
+  .etab .f{line-height:30px;font-weight:bold;font-size:14px}
+  .etab input{margin-left:4px}
+  .oui{font-size:13px;margin-left:6px}
+
+  .important{font-family:"Arial Narrow",Arial;font-stretch:condensed;font-size:11.5px;line-height:14.5px;margin-top:14px;padding-right:90px}
+  .important p{margin:0}
+  .cert{display:flex;justify-content:flex-end;margin-top:6px;font-size:13.5px}
+  .cert div{width:460px}
+  .agent{display:flex;justify-content:space-between;margin-top:12px;align-items:flex-end}
+  .agent .a{border:1.6px solid #000;border-radius:14px;width:410px;padding:6px 14px;height:86px;font-size:13.5px}
+  .agent .a .f{line-height:20px;font-size:13.5px}
+  .agent .a .f span{white-space:nowrap}
+  .agent .sig{width:310px;text-align:center;font-size:10.5px}
+
+  /* mode */
+  .mode-note{font-size:12px;color:#555}
+  @media(max-width:820px){.page{transform-origin:top left}}
+  @media print{
+    body{background:#fff}.toolbar{display:none}.page{margin:0;padding:20px 30px}
+    input:focus{background:none}
+    @page{size:A4;margin:8mm}
+  }
+  /* Panneau flottant, signatures, impression */
+  body{padding-bottom:70px}
+  .dock{position:fixed;left:10px;bottom:10px;width:330px;max-width:calc(100vw - 20px);background:#fff;border-radius:10px;box-shadow:0 2px 16px rgba(0,0,0,.35);z-index:20;font-size:14px}
+  .dh{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#1f6f3f;color:#fff;border-radius:10px 10px 0 0}
+  .dock.min .dh{border-radius:10px}.dock.min .db{display:none}
+  .db{max-height:74vh;overflow:auto;padding:8px 12px 12px}
+  .tabs{display:flex;gap:6px;margin-bottom:6px}
+  .tabs a{flex:1;text-align:center;padding:6px;border-radius:6px;background:#eee;cursor:pointer;font-size:13px}
+  .tabs a.on{background:#1f6f3f;color:#fff}
+  .bar{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+  .dock button,.dock .btn{padding:7px 11px;border:0;border-radius:6px;background:#1f6f3f;color:#fff;cursor:pointer;font-size:13px}
+  .dock .alt{background:#555}.dock .red{background:#b3261e}
+  .dock .dh button{background:#fff;color:#1f6f3f}
+  fieldset{border:1px solid #ccc;border-radius:6px;margin:8px 0;padding:8px 10px;display:grid;grid-template-columns:1fr;gap:8px}
+  legend{font-weight:bold;font-size:12px;padding:0 6px}
+  fieldset label{display:flex;flex-direction:column;font-size:12px;color:#333;gap:2px}
+  .dock fieldset input,.dock fieldset select{font:14px Arial,sans-serif;padding:6px;border:1px solid #bbb;border-radius:5px;height:auto;background:#fff;width:100%;flex:none}
+  #tbl{width:100%;border-collapse:collapse;font-size:12px}
+  #tbl th,#tbl td{border-bottom:1px solid #ddd;padding:4px;text-align:left}
+  #tbl a{color:#1a5fb4;cursor:pointer;margin-right:6px;text-decoration:underline}
+  #msg{font-size:12px;color:#1f6f3f;min-height:14px}
+  .page input{pointer-events:none}
+  .arms img{max-width:100%;max-height:100%;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;pointer-events:none}
+  .rayee{text-decoration:line-through;text-decoration-thickness:2px}
+  .sg{display:none;position:absolute;right:14px;bottom:-12px;height:40px;max-width:130px;mix-blend-mode:multiply;pointer-events:none}
+  .agent .sig{position:relative;height:86px;display:flex;flex-direction:column;justify-content:flex-end}
+  .sg.dir{right:auto;left:50%;transform:translateX(-50%);bottom:40px;height:56px;max-width:200px}
+  #printZone{display:none}
+  @media(max-width:700px){.dock{left:0;bottom:0;width:100%;max-width:100%;border-radius:10px 10px 0 0}}
+  @media print{
+    body{padding:0}
+    .dock{display:none}
+    body.printing #fiche{display:none}
+    body.printing #printZone{display:block}
+    #fiche,#printZone .page{zoom:.84;margin:0 auto}
+    #printZone .page{break-after:page;page-break-after:always}
+    #printZone .page:last-child{break-after:auto;page-break-after:auto}
+    @page{size:A4;margin:6mm}
+  }
+  @media print{
+    @page{size:A4;margin:0}
+    #printZone .sheet{width:210mm;height:296mm;overflow:hidden;position:relative;break-after:page;page-break-after:always}
+    #printZone .sheet:last-child{break-after:auto;page-break-after:auto}
+    #printZone .sheet .page{zoom:1;position:absolute;top:22px;margin:0;transform:scale(var(--z,.85));transform-origin:top left;break-after:auto;page-break-after:auto}
+  }
+  .page{max-width:none}
+  .agent .sig{height:140px}
+  .agent .sig input{flex:none}
+  .sigimg{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px}
+  .sigimg .sg.dir{position:static;transform:none;width:240px;height:104px;max-width:100%;object-fit:contain;object-position:center bottom;mix-blend-mode:normal}
+  .agent .sig input{text-align:center}
+  fieldset label.done::after{content:"✔ image enregistrée";font-size:11px;color:#1f6f3f}
+  fieldset label.shr{background:#eef7f0;border-radius:4px;padding:2px 4px}
+  fieldset label.shr::after{content:"↻ commun à toutes les fiches";font-size:10px;color:#1f6f3f}
+  @media(max-width:700px){.dock fieldset input,.dock fieldset select{font-size:16px}}
+  @media print{
+    #printZone .sheet{display:flex;justify-content:center;align-items:flex-start;padding-top:22px}
+    #printZone .sheet .page{position:static;zoom:var(--z,.85);transform:none;margin:0}
+  }
+</style>
+</head>
+<body>
+
+<div class="dock" id="dock">
+  <div class="dh"><strong>Saisie des fiches</strong><button type="button" id="tg">Réduire</button></div>
+  <div class="db">
+    <div class="tabs"><a id="t1" class="on">Saisie</a><a id="t2">Fiches (<span id="cnt">0</span>)</a></div>
+    <div id="v1">
+      <div class="bar" style="flex-direction:column;align-items:flex-start">
+        <label><input type="radio" name="mode" value="1" checked> <b>Mode 1</b> — infos de l’école gardées pour toutes les fiches</label>
+        <label><input type="radio" name="mode" value="2"> <b>Mode 2</b> — tout modifiable pour chaque fiche</label>
+        <label><input type="radio" name="mode" value="3"> <b>Mode 3</b> — comme le mode 1 + établissements choisis communs à toutes les fiches</label>
+      </div>
+      <div id="panel"></div>
+      <div class="bar">
+        <button type="button" id="save">Enregistrer la fiche</button>
+        <button type="button" id="newf" class="alt">Nouvelle fiche</button>
+        <button type="button" id="printCur" class="alt">Imprimer cette fiche</button>
+      </div>
+      <div id="msg"></div>
+    </div>
+    <div id="v2" hidden>
+      <div class="bar">
+        <button type="button" id="printAll">Imprimer toutes les fiches</button>
+        <button type="button" id="json" class="alt">Sauvegarder (JSON)</button>
+        <button type="button" id="csv" class="alt">Exporter (Excel)</button>
+        <label class="btn alt">Récupérer un JSON<input type="file" id="imp" accept=".json,application/json" hidden></label>
+        <button type="button" id="delall" class="red">Tout supprimer</button>
+      </div>
+      <table id="tbl"></table>
+    </div>
+  </div>
+</div>
+
+<form class="page" id="fiche" autocomplete="off" onsubmit="return false">
+
+  <div class="flag"></div>
+  <div class="head">
+    <!-- LOGO : remplace "armoiries.png" par le nom/chemin de ton image (même dossier que ce fichier) -->
+    <div class="arms"><img src="assets/img/images.jpeg" alt="Armoiries"></div>
+    <div class="ministere">MINISTÈRE<br>DES ENSEIGNEMENTS<br>MATERNEL ET PRIMAIRE<div class="bar3"></div>RÉPUBLIQUE DU BENIN</div>
+    <div class="contact">01 BP 10 Porto-Novo<br>Tél:+229 20 21 52 22<br>Fax: +229 20 21 52 22<br>E-mail: mempmatprim@gmail.com</div>
+  </div>
+
+  <div class="dir">
+    <div class="left">
+      Direction Départementale des Enseignements<br>
+      Maternel et Primaire du <input type="text" class="m2" name="ddemp"><br>
+      <span style="font-size:9px">***○***</span><br>
+      Service des Examens et Concours
+    </div>
+    <div class="title">
+      <h1>FICHE D’INSCRIPTION A L’EXAMEN DU<br>CERTIFICAT D’ETUDE PRIMAIRE (CEP)</h1>
+      <div class="opt">OPTION : <span class="o-va">CEP + VA</span> / <span class="o-e6">CEP + entrée en 6è</span><small>(Rayer la mention inutile)</small></div>
+    </div>
+  </div>
+
+  <div class="sc">
+    <div>
+      <div class="f plain"><b>SESSION DE :</b><input type="text" class="m2" name="session"></div>
+      <div class="f plain"><b>CENTRE DE :</b><input type="text" class="m2" name="centre"></div>
+    </div>
+  </div>
+
+  <!-- ÉCOLE DE PROVENANCE -->
+  <div class="box1">
+    <h2>ECOLE DE PROVENANCE</h2>
+    <div class="row2">
+      <div class="f" style="flex:1.1"><b>COMMUNE DE :</b><input type="text" class="m2" name="commune"></div>
+      <div class="f" style="flex:1.2"><b>CIRCONSCRIPTION&nbsp; SCOLAIRE DE:</b><input type="text" class="m2" name="circ"></div>
+    </div>
+    <div class="f"><b>NOM DE L’ECOLE :</b><input type="text" class="m2" name="ecole"></div>
+    <div class="f" style="justify-content:space-between">
+      <span class="f"><b>STATUT DE L’ECOLE :</b>&nbsp;<span style="font-size:14px;font-weight:bold;margin-left:6px">Publique</span>&nbsp;<input type="checkbox" class="sq m2" name="publique" style="margin-left:8px;width:28px;height:17px"></span>
+      <span class="f" style="margin-right:150px"><b style="text-decoration:none">Privée</b>&nbsp;<input type="checkbox" class="sq m2" name="privee" style="width:28px;height:17px"></span>
+    </div>
+    <div class="f"><b>NOM ET PRENOM DU DIRECTEUR :</b><input type="text" class="m2" name="directeur"></div>
+    <div class="f"><b>CONTACT TELEPHONIQUE DU DIRECTEUR :</b><input type="tel" class="m2" name="tel_dir"><span>/</span><input type="tel" class="m2" name="tel_dir2" style="max-width:110px"></div>
+  </div>
+
+  <!-- CANDIDAT -->
+  <div class="box2">
+    <h2>CANDIDAT (E)</h2>
+    <div class="f" style="margin-top:12px;margin-left:20px"><b>NOM :</b><input type="text" name="nom" style="text-transform:uppercase"><small class="n">(A écrire en lettres capitales)</small></div>
+    <div class="f" style="margin-left:20px"><b>PRENOMS :</b><input type="text" name="prenoms"></div>
+    <div style="margin-left:100px"><small class="n">(Ecrire tous les prénoms sans abréviation suivant l’ordre et l’orthographe de la pièce d’état civil)</small></div>
+    <div class="f" style="margin-left:20px"><b>SEXE :</b><input type="text" name="sexe"></div>
+    <div class="f" style="margin-left:20px"><b>DATE ET LIEU DE NAISSANCE :</b><input type="text" name="naissance"></div>
+    <div class="f" style="margin-left:20px"><b>NUMERO EDUCMASTER :</b><input type="text" name="educmaster"></div>
+    <div class="f plain" style="margin-left:20px"><b>ETABLISSEMENT CHOISIS :</b><span style="font-size:13px;color:#333">(Trois établissements par de préférence sans abréviation)</span></div>
+
+    <div class="etab">
+      <div class="f"><span>1-</span><input type="text" name="etab1"></div>
+      <div class="f"><span>2-</span><input type="text" name="etab2"></div>
+      <div class="f"><span>3-</span><input type="text" name="etab3"></div>
+    </div>
+
+    <div class="photo" id="photoBox">Photo</div>
+
+    <div class="f" style="margin-top:10px;margin-left:20px;margin-right:175px"><b>RESIDENCE DES PARENTS :</b><input type="text" name="residence"></div>
+
+    <div style="display:flex;justify-content:space-between;margin-left:20px;margin-right:175px;margin-top:2px">
+      <div>
+        <div class="f"><b>DISPENSE D’AGE :</b><span class="oui">OUI</span><input type="checkbox" class="sq" name="da_oui" data-g="da" style="margin-left:6px"></div>
+        <div class="f"><b>DISPENSE DE SPORT :</b><span class="oui">OUI</span><input type="checkbox" class="sq" name="ds_oui" data-g="ds" style="margin-left:6px"></div>
+      </div>
+      <div style="margin-right:40px">
+        <div class="f"><span class="oui">NON</span><input type="checkbox" class="sq" name="da_non" data-g="da"></div>
+        <div class="f"><span class="oui">NON</span><input type="checkbox" class="sq" name="ds_non" data-g="ds"></div>
+      </div>
+    </div>
+
+    <div style="margin-left:240px"><small class="n">Je certifie exacts les renseignements ci-dessus</small></div>
+    <div class="f plain" style="margin-left:20px;justify-content:flex-end;padding-right:0">
+      <input type="text" name="fait_a" style="max-width:260px"><b style="margin:0 2px">le</b><input type="text" name="fait_le" style="max-width:230px">
+    </div>
+    <div class="f" style="margin-left:20px"><b>NOM, PRENOM ET SIGNATURE DU PARENT :</b><input type="text" name="parent"><img class="sg" data-i="sig_parent_img" alt=""></div>
+    <div class="f" style="margin-left:20px"><b>CONTACT TELEPHONIQUE DU PARENT :</b><input type="tel" name="tel_parent"></div>
+    <div style="margin-left:240px;text-align:center;padding-right:60px"><small class="n">(Préciser le degré de parenté)</small></div>
+    <div class="f" style="margin-left:20px"><b>SIGNATURE DU (DE LA) CANDIDAT (E) :</b><input type="text" name="sig_candidat"><img class="sg" data-i="sig_cand_img" alt=""></div>
+  </div>
+
+  <!-- TRES IMPORTANT -->
+  <div class="important">
+    <p><b style="text-decoration:underline">TRES IMPORTANT :</b></p>
+    <p>1- Les Directeurs d’écoles doivent remplir les fiches d’inscription conformément aux informations telles qu’inscrites sur les actes de naissance. Ils doivent collationner les différentes listes envoyées par la DDEMP afin que la liste d’inscription porte la bonne graphie des noms et prénoms ; date et lieu de naissance ;sexe et école de provenance des candidats.</p>
+    <p>2- Les Directeurs doivent s’assurer que sur les listes d’inscription, le nom de leur école est exclusivement porté devant chacun de leurs candidats &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;afin de garantir la fiabilité des statistiques des résultats par école.</p>
+    <p>3- Les Directeurs doivent associer les parents d’élèves aux choix des établissements d’accueil de de l’enseignement secondaire en cas de succès.</p>
+  </div>
+
+  <div class="cert"><div class="f plain"><span>Certifié à</span><input type="text" class="m2" name="certifie_a"><span>, le</span><input type="text" class="m2" name="certifie_le"></div></div>
+
+  <div class="agent">
+    <div class="a">
+      <b style="text-decoration:underline;font-family:'Arial Narrow',Arial;font-stretch:condensed">AGENT DE LA DDEMP</b>
+      <div class="f plain"><span>DOSSIER ETUDIE PAR :</span><input type="text" class="m2" name="etudie"></div>
+      <div class="f plain"><span>CODE :</span><input type="text" class="m2" name="code"></div>
+      <div class="f plain"><span>COLLATIONNER PAR :</span><input type="text" class="m2" name="collation"></div>
+    </div>
+    <div class="sig">
+      <div class="sigimg"><img class="sg dir" data-i="sig_dir_img" alt=""></div><input type="text" class="m2" name="sig_directeur" style="width:100%">
+      <div>(Nom, prénom, signature et cachet du Directeur)</div>
+    </div>
+  </div>
+</form>
+
+<div id="printZone"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+(function(){
+/* Clés qui appartiennent à l'école / l'administration */
+var SCH=["ddemp","session","centre","commune","circ","ecole","statut","directeur","tel_dir","tel_dir2","certifie_a","certifie_le","etudie","code","collation","sig_directeur","sig_dir_img"];
+var OPT_VA="CEP + VA",OPT_E6="CEP + entrée en 6è";
+var REM=["parent","sig_parent_img","sig_candidat","sig_cand_img","etudie","code","collation"];
+var G=[
+ {s:1,f:[["ddemp","DDEMP du"],["session","Session de"],["centre","Centre de"],["commune","Commune de"],["circ","Circonscription scolaire de"],["ecole","Nom de l’école"],["statut","Statut de l’école",["Publique","Privée"]],["directeur","Nom et prénom du directeur"],["tel_dir","Contact du directeur","tel"],["tel_dir2","2e contact du directeur","tel"],["certifie_a","Certifié à"],["certifie_le","Certifié le"],["sig_directeur","Nom, prénom, signature du directeur"],["sig_dir_img","Signature / cachet du directeur (photo)","file"]]},
+ {t:"Candidat(e) et parent (propre à chaque fiche)",f:[["option","Option",[OPT_VA,OPT_E6]],["nom","Nom"],["prenoms","Prénoms"],["sexe","Sexe",["Masculin","Féminin"]],["naissance","Date et lieu de naissance"],["educmaster","Numéro Educmaster"],["etab1","Établissement choisi 1"],["etab2","Établissement choisi 2"],["etab3","Établissement choisi 3"],["residence","Résidence des parents"],["da","Dispense d’âge",["Oui","Non"]],["ds","Dispense de sport",["Oui","Non"]],["fait_a","Fait à"],["fait_le","Le"],["tel_parent","Contact du parent","tel"],["photo","Photo du candidat","file"]]}
+];
+var $=function(s){return document.querySelector(s)};
+var K="fiches_cep",KS="ecole_cep",mode="1",fiches=[],school={},cur=null;
+try{fiches=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){}
+try{school=JSON.parse(localStorage.getItem(KS)||"{}")}catch(e){}
+
+function msg(t){$("#msg").textContent=t}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+function persist(){try{localStorage.setItem(K,JSON.stringify(fiches))}catch(e){msg("Stockage plein : sauvegarde tes fiches (JSON) puis supprime-en.")}}
+var API=false,tm=null;
+function F(u,o){o=o||{};o.headers={"Content-Type":"application/json","x-code":localStorage.getItem("code_cep")||""};return fetch(u,o).then(function(r){if(r.status!==401)return r;var c=prompt("Code d’accès :");if(!c)throw 0;localStorage.setItem("code_cep",c);o.headers["x-code"]=c;return fetch(u,o)})}
+function layout(){var f=$("#fiche");if(!f||document.body.classList.contains("printing"))return;f.style.transform="";f.style.margin="";var vw=document.documentElement.clientWidth,k=Math.min(1,(vw-12)/794);if(k<1){var H=f.offsetHeight;f.style.transformOrigin="top left";f.style.transform="scale("+k.toFixed(4)+")";f.style.margin="8px 0 "+(8-(1-k)*H)+"px "+((vw-794*k)/2)+"px"}fit()}
+function api(m,u,b){if(!API)return;F(u,{method:m,body:b===undefined?undefined:JSON.stringify(b)}).catch(function(){msg("Serveur injoignable : modification gardée en local seulement.")})}
+function saveS(){try{localStorage.setItem(KS,JSON.stringify(school))}catch(e){msg("Stockage plein : sauvegarde tes fiches (JSON).")}clearTimeout(tm);tm=setTimeout(function(){api("PUT","/api/school",school)},400)}
+function pull(cb){if(!API)return cb();F("/api/data").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){fiches=d.fiches||[];school=d.school||{};list();cb()}).catch(cb)}
+function fit(){var f=$("#fiche");if(!f||!f.offsetHeight)return;var z=Math.min(749/f.offsetWidth,1078/f.offsetHeight)*0.99;document.body.style.setProperty("--z",z.toFixed(3));return f.offsetWidth*z}
+function blank(){return {id:null,mode:mode,data:{}}}
+function shared(m){return m==="2"?[]:m==="3"?SCH.concat(["etab1","etab2","etab3"]):SCH}
+function T(k){return shared(mode).indexOf(k)>=0?school:cur.data}
+function heicLoad(cb){
+  if(window.heic2any)return cb(true);
+  var sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js";
+  sc.onload=function(){cb(!!window.heic2any)};sc.onerror=function(){cb(false)};document.head.appendChild(sc)
+}
+function small(f,max,cb,tr,tried){
+  var u=URL.createObjectURL(f),im=new Image();
+  var bad="Cette image ne peut pas être lue. Si c’est une photo HEIC (téléphone), convertis-la en JPG/PNG, ou prends-la en capture d’écran.";
+  im.onerror=function(){
+    URL.revokeObjectURL(u);
+    if(tried){alert(bad);return}
+    /* photo HEIC (iPhone / certains Samsung) : non lisible par Chrome/Edge, on la convertit */
+    heicLoad(function(ok){
+      if(!ok){alert(bad+" (Conversion automatique impossible : vérifie ta connexion internet.)");return}
+      window.heic2any({blob:f,toType:"image/jpeg",quality:0.9}).then(function(r){small(Array.isArray(r)?r[0]:r,max,cb,tr,true)}).catch(function(){alert(bad)})
+    })
+  };
+  im.onload=function(){
+    var k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");
+    c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));
+    var x=c.getContext("2d");
+    if(!tr){x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height)}
+    x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+    if(!tr){cb(c.toDataURL("image/jpeg",0.85));return}
+    /* signature / cachet : le papier devient transparent, puis on recadre sur l'encre */
+    var d=x.getImageData(0,0,c.width,c.height),q=d.data,ls=[],i,w=c.width,h=c.height;
+    for(i=0;i<q.length;i+=52)ls.push(q[i]*0.3+q[i+1]*0.59+q[i+2]*0.11);
+    ls.sort(function(a,b){return a-b});var bg=ls[Math.floor(ls.length*0.85)]||230;
+    var x0=w,y0=h,x1=-1,y1=-1;
+    for(i=0;i<q.length;i+=4){
+      var r=q[i],g=q[i+1],b=q[i+2],l=r*0.3+g*0.59+b*0.11,sat=Math.max(r,g,b)-Math.min(r,g,b),sc=(bg-l)*0.8+sat*1.4;
+      var a=sc<=30?0:sc>=90?255:Math.round((sc-30)/60*255);q[i+3]=a;
+      if(a>40){var p=i/4,px=p%w,py=(p-px)/w;if(px<x0)x0=px;if(px>x1)x1=px;if(py<y0)y0=py;if(py>y1)y1=py}
+    }
+    x.putImageData(d,0,0);
+    if(x1>=x0&&y1>=y0){
+      x0=Math.max(0,x0-3);y0=Math.max(0,y0-3);x1=Math.min(w-1,x1+3);y1=Math.min(h-1,y1+3);
+      var c2=document.createElement("canvas");c2.width=x1-x0+1;c2.height=y1-y0+1;
+      c2.getContext("2d").drawImage(c,x0,y0,c2.width,c2.height,0,0,c2.width,c2.height);c=c2
+    }
+    cb(c.toDataURL("image/png"))
+  };
+  im.src=u
+}
+function dl(n,t,ty){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:ty}));a.download=n;a.click()}
+
+/* Données effectives d'une fiche : en mode 1 l'école vient du profil commun */
+function eff(r){var d={},k;for(k in r.data)d[k]=r.data[k];shared(r.mode).forEach(function(k){d[k]=school[k]||""});REM.forEach(function(k){delete d[k]});if(!d.photo&&r.photo)d.photo=r.photo;return d}
+
+function paint(root,r){
+  var d=eff(r);
+  root.querySelectorAll("input[type=text],input[type=tel]").forEach(function(i){var x=d[i.name]||"";i.value=i.name==="nom"?x.toUpperCase():x});
+  var ck=function(n,b){var e=root.querySelector("[name=\""+n+"\"]");if(e)e.checked=!!b};
+  ck("publique",d.statut==="Publique");ck("privee",d.statut==="Privée");
+  ck("da_oui",d.da==="Oui");ck("da_non",d.da==="Non");ck("ds_oui",d.ds==="Oui");ck("ds_non",d.ds==="Non");
+  root.querySelector(".o-va").classList.toggle("rayee",d.option===OPT_E6);
+  root.querySelector(".o-e6").classList.toggle("rayee",d.option===OPT_VA);
+  root.querySelector(".photo").innerHTML=d.photo?"<img src=\""+d.photo+"\" alt=\"\">":"Photo";
+  root.querySelectorAll(".sg").forEach(function(i){var u=d[i.dataset.i];if(u){i.src=u;i.style.display="block"}else{i.removeAttribute("src");i.style.display="none"}})
+}
+function show(){cur.mode=mode;paint($("#fiche"),cur)}
+
+/* Panneau de saisie */
+var pan=$("#panel");
+G.forEach(function(g){
+  var fs=document.createElement("fieldset");if(g.s)fs.dataset.s=1;fs.innerHTML="<legend>"+(g.t||"")+"</legend>";
+  g.f.forEach(function(f){
+    var l=document.createElement("label"),e;l.textContent=f[1];
+    if(Array.isArray(f[2])){e=document.createElement("select");e.innerHTML="<option value=\"\">—</option>"+f[2].map(function(o){return "<option>"+o+"</option>"}).join("")}
+    else{e=document.createElement("input");e.type=f[2]||"text";if(f[2]==="file")e.accept="image/*"}
+    e.dataset.k=f[0];l.appendChild(e);fs.appendChild(l)
+  });
+  pan.appendChild(fs)
+});
+function fillPanel(){
+  document.querySelectorAll("#panel [data-k]").forEach(function(e){if(e.type==="file"){e.value="";e.parentNode.classList.toggle("done",!!T(e.dataset.k)[e.dataset.k])}else e.value=T(e.dataset.k)[e.dataset.k]||""});
+  $("#panel fieldset[data-s] legend").textContent=mode==="2"?"Infos de l’école et administration (propres à cette fiche)":"Infos de l’école et administration (gardées pour toutes les fiches)";
+  document.querySelectorAll("#panel [data-k]").forEach(function(e){e.parentNode.classList.toggle("shr",mode==="3"&&/^etab/.test(e.dataset.k))})
+}
+pan.addEventListener("input",function(ev){var e=ev.target,k=e.dataset.k;if(!k||e.type==="file")return;var t=T(k);t[k]=e.value;if(t===school)saveS();show()});
+pan.addEventListener("change",function(ev){
+  var e=ev.target;if(e.type!=="file"||!e.files[0])return;var k=e.dataset.k;
+  small(e.files[0],k==="photo"?260:520,function(u){var t=T(k);t[k]=u;if(t===school)saveS();show();e.parentNode.classList.add("done")},k!=="photo")
+});
+document.querySelectorAll("input[name=mode]").forEach(function(r){r.onchange=function(){mode=r.value;fillPanel();show()}});
+
+/* Onglets et réduction du panneau */
+function tab(n){$("#v1").hidden=n!==1;$("#v2").hidden=n!==2;$("#t1").classList.toggle("on",n===1);$("#t2").classList.toggle("on",n===2)}
+$("#t1").onclick=function(){tab(1)};$("#t2").onclick=function(){pull(function(){show()});tab(2)};
+$("#tg").onclick=function(){this.textContent=$("#dock").classList.toggle("min")?"Ouvrir":"Réduire"};
+function mini(){if(window.innerWidth<700){$("#dock").classList.add("min");$("#tg").textContent="Ouvrir"}}
+mini();window.addEventListener("load",mini);
+
+/* Liste des fiches */
+function list(){
+  $("#cnt").textContent=fiches.length;
+  $("#tbl").innerHTML=fiches.length?"<tr><th>#</th><th>Nom</th><th>Prénoms</th><th>M</th><th></th></tr>"+fiches.map(function(r,i){
+    return "<tr><td>"+(i+1)+"</td><td>"+esc((r.data.nom||"").toUpperCase())+"</td><td>"+esc(r.data.prenoms||"")+"</td><td>"+r.mode+"</td><td><a data-a=\"e\" data-i=\""+r.id+"\">Modifier</a><a data-a=\"p\" data-i=\""+r.id+"\">Imprimer</a><a data-a=\"d\" data-i=\""+r.id+"\">Suppr.</a></td></tr>"
+  }).join(""):"<tr><td>Aucune fiche enregistrée.</td></tr>"
+}
+$("#tbl").onclick=function(ev){
+  var a=ev.target.dataset.a;if(!a)return;
+  var id=+ev.target.dataset.i,r=fiches.filter(function(x){return x.id===id})[0];if(!r)return;
+  if(a==="p")printRecs([r]);
+  else if(a==="d"){if(confirm("Supprimer cette fiche ?")){fiches=fiches.filter(function(x){return x!==r});persist();api("DELETE","/api/fiches/"+r.id);list()}}
+  else{mode=r.mode;document.querySelector("input[name=mode][value=\""+mode+"\"]").checked=true;cur=JSON.parse(JSON.stringify(r));fillPanel();show();tab(1);msg("Modification d’une fiche : pense à l’enregistrer.")}
+};
+
+/* Impression : une fiche par page */
+function printRecs(rs){
+  if(!rs.length){msg("Aucune fiche à imprimer.");return}
+  var sw=fit()||700,z=$("#printZone");z.innerHTML="";
+  rs.forEach(function(r){var c=$("#fiche").cloneNode(true),w=document.createElement("div");c.removeAttribute("id");paint(c,r);c.style.cssText="";w.className="sheet";w.appendChild(c);z.appendChild(w)});
+  document.body.classList.add("printing");
+  setTimeout(function(){window.print()},250)
+}
+window.addEventListener("afterprint",function(){document.body.classList.remove("printing");$("#printZone").innerHTML=""});
+
+/* Boutons */
+$("#save").onclick=function(){
+  var d=eff(cur);
+  if(!(d.nom||"").trim()&&!(d.prenoms||"").trim()){msg("Renseigne au moins le nom ou les prénoms du candidat.");tab(1);return}
+  var r={id:cur.id||Date.now(),mode:mode,data:JSON.parse(JSON.stringify(cur.data))};
+  var i=fiches.findIndex(function(x){return x.id===r.id});if(i>=0)fiches[i]=r;else fiches.push(r);
+  persist();api("POST","/api/fiches",r);list();msg("Fiche enregistrée ("+fiches.length+" au total).");
+  cur=blank();fillPanel();show()
+};
+$("#newf").onclick=function(){cur=blank();fillPanel();show();msg("")};
+$("#printCur").onclick=function(){printRecs([{mode:mode,data:cur.data}])};
+$("#printAll").onclick=function(){printRecs(fiches)};
+$("#json").onclick=function(){fiches.length?dl("fiches-cep.json",JSON.stringify({fiches:fiches,school:school}),"application/json"):alert("Aucune fiche à sauvegarder.")};
+$("#csv").onclick=function(){
+  if(!fiches.length){alert("Aucune fiche à exporter.");return}
+  var keys=[];G.forEach(function(g){g.f.forEach(function(f){if(f[2]!=="file")keys.push(f)})});
+  var rows=[["N°"].concat(keys.map(function(f){return f[1]}))].concat(fiches.map(function(r,i){var d=eff(r);return [i+1].concat(keys.map(function(f){return d[f[0]]||""}))}));
+  if(window.XLSX){
+    var ws=XLSX.utils.aoa_to_sheet(rows);ws["!cols"]=rows[0].map(function(h){return {wch:Math.max(14,String(h).length+2)}});
+    var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Fiches CEP");XLSX.writeFile(wb,"fiches-cep.xlsx")
+  }else{
+    var q=function(v){return "\""+String(v).replace(/"/g,"\"\"")+"\""};
+    dl("fiches-cep.csv","\ufeff"+rows.map(function(r){return r.map(q).join(";")}).join("\r\n"),"text/csv");
+    alert("La bibliothèque Excel n’a pas pu se charger (pas d’internet ?). Un fichier CSV, ouvrable avec Excel, a été téléchargé.")
+  }
+};
+$("#imp").onchange=function(e){
+  var f=e.target.files[0];if(!f)return;var rd=new FileReader();
+  rd.onload=function(){try{
+    var j=JSON.parse(rd.result);
+    (j.fiches||[]).forEach(function(n){var i=fiches.findIndex(function(x){return x.id===n.id});if(i>=0)fiches[i]=n;else fiches.push(n)});
+    if(j.school){school=j.school;saveS()}
+    persist();fiches.forEach(function(f){api("POST","/api/fiches",f)});api("PUT","/api/school",school);list();fillPanel();show();alert("Fiches récupérées : "+fiches.length+" au total.")
+  }catch(x){alert("Fichier invalide.")}};
+  rd.readAsText(f);e.target.value=""
+};
+$("#delall").onclick=function(){if(fiches.length&&confirm("Supprimer TOUTES les fiches enregistrées ?")){fiches=[];persist();api("DELETE","/api/fiches");list()}};
+
+/* Démarrage */
+$("#fiche").querySelectorAll("input").forEach(function(i){i.readOnly=true;i.tabIndex=-1});
+cur=blank();list();fillPanel();show();fit();
+window.addEventListener("resize",layout);window.addEventListener("beforeprint",fit);layout();
+if(location.protocol.indexOf("http")===0){
+  F("/api/data").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+    API=true;
+    if(!(d.fiches||[]).length&&fiches.length){fiches.forEach(function(f){api("POST","/api/fiches",f)});api("PUT","/api/school",school)}
+    else{fiches=d.fiches||[];school=d.school||{}}
+    list();fillPanel();show();msg("Serveur connecté : les fiches sont enregistrées sur le serveur.")
+  }).catch(function(){msg("Mode local : fiches gardées dans ce navigateur.")})
+}
+})();
+</script>
+</body>
+</html>
