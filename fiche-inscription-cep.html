@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fiche d'inscription à l'examen du CEP au Bj by PFred</title>
+<title>Fiche d'inscription à l'examen du CEP</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2713%27%20fill%3D%27%23008751%27/%3E%3Crect%20x%3D%2713%27%20y%3D%279%27%20width%3D%2738%27%20height%3D%2746%27%20rx%3D%274%27%20fill%3D%27%23fff%27/%3E%3Crect%20x%3D%2713%27%20y%3D%279%27%20width%3D%2738%27%20height%3D%277%27%20rx%3D%273.5%27%20fill%3D%27%23fcd116%27/%3E%3Crect%20x%3D%2713%27%20y%3D%2716%27%20width%3D%2738%27%20height%3D%273%27%20fill%3D%27%23e8112d%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2742%27%20font-family%3D%27Arial%27%20font-weight%3D%27bold%27%20font-size%3D%2715%27%20text-anchor%3D%27middle%27%20fill%3D%27%23008751%27%3ECEP%3C/text%3E%3Crect%20x%3D%2720%27%20y%3D%2747%27%20width%3D%2724%27%20height%3D%272.5%27%20rx%3D%271.2%27%20fill%3D%27%23bbb%27/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta name="theme-color" content="#1f6f3f">
 <style>
   *{box-sizing:border-box}
   body{margin:0;background:#e5e5e5;font-family:Arial,Helvetica,sans-serif;color:#000}
@@ -119,10 +122,10 @@
     #printZone .sheet .page{zoom:1;position:absolute;top:22px;margin:0;transform:scale(var(--z,.85));transform-origin:top left;break-after:auto;page-break-after:auto}
   }
   .page{max-width:none}
-  .agent .sig{height:140px}
+  .agent .sig{height:172px}
   .agent .sig input{flex:none}
   .sigimg{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:2px}
-  .sigimg .sg.dir{position:static;transform:none;width:240px;height:104px;max-width:100%;object-fit:contain;object-position:center bottom;mix-blend-mode:normal}
+  .sigimg .sg.dir{position:static;transform:none;width:300px;height:132px;max-width:100%;object-fit:contain;object-position:center bottom;mix-blend-mode:normal}
   .agent .sig input{text-align:center}
   fieldset label.done::after{content:"✔ image enregistrée";font-size:11px;color:#1f6f3f}
   fieldset label.shr{background:#eef7f0;border-radius:4px;padding:2px 4px}
@@ -132,12 +135,38 @@
     #printZone .sheet{display:flex;justify-content:center;align-items:flex-start;padding-top:22px}
     #printZone .sheet .page{position:static;zoom:var(--z,.85);transform:none;margin:0}
   }
+  #auth{position:fixed;inset:0;background:#e5e5e5;z-index:50;display:flex;align-items:center;justify-content:center;padding:12px}
+  #auth[hidden],#userbar[hidden]{display:none}
+  .abox{background:#fff;border-radius:12px;padding:20px;width:360px;max-width:100%;box-shadow:0 2px 16px rgba(0,0,0,.25);font-size:14px}
+  .abox h2{margin:0 0 12px;font-size:18px;color:#1f6f3f}
+  .abox label{display:flex;flex-direction:column;font-size:13px;gap:3px;margin:8px 0}
+  #auth input,#auth select{font:16px Arial,sans-serif;padding:8px;border:1px solid #bbb;border-radius:6px;height:auto;width:100%;background:#fff;flex:none}
+  #ago{width:100%;padding:10px;border:0;border-radius:6px;background:#1f6f3f;color:#fff;font-size:15px;cursor:pointer;margin-top:6px}
+  #aerr{color:#b3261e;font-size:13px;min-height:16px;margin-top:6px}
+  #userbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 12px;background:#eef7f0;font-size:12px}
+  @media print{#auth{display:none}}
 </style>
 </head>
 <body>
 
+<div id="auth" hidden>
+  <div class="abox">
+    <h2>Fiches CEP — Bénin</h2>
+    <div id="aload">Chargement…</div>
+    <div id="aforms" hidden>
+      <div class="tabs"><a id="tl" class="on">Connexion</a><a id="tr">Créer un compte</a></div>
+      <label id="rn" hidden>Nom complet<input id="an" type="text" autocomplete="name"></label>
+      <label id="rr" hidden>Fonction<select id="ar"><option>Directeur</option><option>Maître CM2</option></select></label>
+      <label>E-mail<input id="ae" type="email" autocomplete="email"></label>
+      <label>Mot de passe<input id="ap" type="password" autocomplete="current-password"></label>
+      <button id="ago" type="button">Se connecter</button>
+      <div id="aerr"></div>
+    </div>
+  </div>
+</div>
 <div class="dock" id="dock">
   <div class="dh"><strong>Saisie des fiches</strong><button type="button" id="tg">Réduire</button></div>
+  <div id="userbar" hidden><span id="who"></span><button type="button" id="out" class="alt">Déconnexion</button></div>
   <div class="db">
     <div class="tabs"><a id="t1" class="on">Saisie</a><a id="t2">Fiches (<span id="cnt">0</span>)</a></div>
     <div id="v1">
@@ -298,12 +327,13 @@ try{school=JSON.parse(localStorage.getItem(KS)||"{}")}catch(e){}
 
 function msg(t){$("#msg").textContent=t}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
-function persist(){try{localStorage.setItem(K,JSON.stringify(fiches))}catch(e){msg("Stockage plein : sauvegarde tes fiches (JSON) puis supprime-en.")}}
+function persist(){if(API)return;try{localStorage.setItem(K,JSON.stringify(fiches))}catch(e){msg("Stockage plein : sauvegarde tes fiches (JSON) puis supprime-en.")}}
 var API=false,tm=null;
-function F(u,o){o=o||{};o.headers={"Content-Type":"application/json","x-code":localStorage.getItem("code_cep")||""};return fetch(u,o).then(function(r){if(r.status!==401)return r;var c=prompt("Code d’accès :");if(!c)throw 0;localStorage.setItem("code_cep",c);o.headers["x-code"]=c;return fetch(u,o)})}
+function F(u,o){o=o||{};o.headers={"Content-Type":"application/json"};return fetch(u,o).then(function(r){if(r.status===401&&u.indexOf("/api/login")<0&&u.indexOf("/api/register")<0)showAuth();return r})}
+function gate(cb){if(!API)return cb();F("/api/me").then(function(r){return r.json()}).then(function(d){me=d.user;if(me.canGenerate)cb();else alert("Ton abonnement n’est pas actif : abonne-toi pour générer les fiches.")}).catch(function(){alert("Serveur injoignable.")})}
 function layout(){var f=$("#fiche");if(!f||document.body.classList.contains("printing"))return;f.style.transform="";f.style.margin="";var vw=document.documentElement.clientWidth,k=Math.min(1,(vw-12)/794);if(k<1){var H=f.offsetHeight;f.style.transformOrigin="top left";f.style.transform="scale("+k.toFixed(4)+")";f.style.margin="8px 0 "+(8-(1-k)*H)+"px "+((vw-794*k)/2)+"px"}fit()}
 function api(m,u,b){if(!API)return;F(u,{method:m,body:b===undefined?undefined:JSON.stringify(b)}).catch(function(){msg("Serveur injoignable : modification gardée en local seulement.")})}
-function saveS(){try{localStorage.setItem(KS,JSON.stringify(school))}catch(e){msg("Stockage plein : sauvegarde tes fiches (JSON).")}clearTimeout(tm);tm=setTimeout(function(){api("PUT","/api/school",school)},400)}
+function saveS(){if(!API)try{localStorage.setItem(KS,JSON.stringify(school))}catch(e){msg("Stockage plein : sauvegarde tes fiches (JSON).")}clearTimeout(tm);tm=setTimeout(function(){api("PUT","/api/school",school)},400)}
 function pull(cb){if(!API)return cb();F("/api/data").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){fiches=d.fiches||[];school=d.school||{};list();cb()}).catch(cb)}
 function fit(){var f=$("#fiche");if(!f||!f.offsetHeight)return;var z=Math.min(749/f.offsetWidth,1078/f.offsetHeight)*0.99;document.body.style.setProperty("--z",z.toFixed(3));return f.offsetWidth*z}
 function blank(){return {id:null,mode:mode,data:{}}}
@@ -418,7 +448,8 @@ $("#tbl").onclick=function(ev){
 };
 
 /* Impression : une fiche par page */
-function printRecs(rs){
+function printRecs(rs){gate(function(){doPrint(rs)})}
+function doPrint(rs){
   if(!rs.length){msg("Aucune fiche à imprimer.");return}
   var sw=fit()||700,z=$("#printZone");z.innerHTML="";
   rs.forEach(function(r){var c=$("#fiche").cloneNode(true),w=document.createElement("div");c.removeAttribute("id");paint(c,r);c.style.cssText="";w.className="sheet";w.appendChild(c);z.appendChild(w)});
@@ -440,7 +471,7 @@ $("#newf").onclick=function(){cur=blank();fillPanel();show();msg("")};
 $("#printCur").onclick=function(){printRecs([{mode:mode,data:cur.data}])};
 $("#printAll").onclick=function(){printRecs(fiches)};
 $("#json").onclick=function(){fiches.length?dl("fiches-cep.json",JSON.stringify({fiches:fiches,school:school}),"application/json"):alert("Aucune fiche à sauvegarder.")};
-$("#csv").onclick=function(){
+$("#csv").onclick=function(){gate(exportX)};function exportX(){
   if(!fiches.length){alert("Aucune fiche à exporter.");return}
   var keys=[];G.forEach(function(g){g.f.forEach(function(f){if(f[2]!=="file")keys.push(f)})});
   var rows=[["N°"].concat(keys.map(function(f){return f[1]}))].concat(fiches.map(function(r,i){var d=eff(r);return [i+1].concat(keys.map(function(f){return d[f[0]]||""}))}));
@@ -469,13 +500,32 @@ $("#delall").onclick=function(){if(fiches.length&&confirm("Supprimer TOUTES les 
 $("#fiche").querySelectorAll("input").forEach(function(i){i.readOnly=true;i.tabIndex=-1});
 cur=blank();list();fillPanel();show();fit();
 window.addEventListener("resize",layout);window.addEventListener("beforeprint",fit);layout();
-if(location.protocol.indexOf("http")===0){
+var me=null,am="login";
+function showAuth(){$("#auth").hidden=false;$("#aload").hidden=true;$("#aforms").hidden=false}
+function boot(){
+  API=true;
   F("/api/data").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-    API=true;
-    if(!(d.fiches||[]).length&&fiches.length){fiches.forEach(function(f){api("POST","/api/fiches",f)});api("PUT","/api/school",school)}
-    else{fiches=d.fiches||[];school=d.school||{}}
-    list();fillPanel();show();msg("Serveur connecté : les fiches sont enregistrées sur le serveur.")
-  }).catch(function(){msg("Mode local : fiches gardées dans ce navigateur.")})
+    fiches=d.fiches||[];school=d.school||{};cur=blank();list();fillPanel();show();
+    $("#auth").hidden=true;$("#who").textContent=me.name+" ("+me.role+")";$("#userbar").hidden=false;msg("")
+  }).catch(function(){})
+}
+function authTab(k){am=k;$("#tl").classList.toggle("on",k==="login");$("#tr").classList.toggle("on",k==="register");$("#rn").hidden=$("#rr").hidden=k==="login";$("#ago").textContent=k==="login"?"Se connecter":"Créer mon compte";$("#aerr").textContent=""}
+function authGo(){
+  var b={email:$("#ae").value,password:$("#ap").value};if(am==="register"){b.name=$("#an").value;b.role=$("#ar").value}
+  F("/api/"+am,{method:"POST",body:JSON.stringify(b)}).then(function(r){return r.json().then(function(d){
+    if(!r.ok){$("#aerr").textContent=d.error||"Erreur";return}
+    me=d.user;$("#ap").value="";boot()})}).catch(function(){$("#aerr").textContent="Serveur injoignable."})
+}
+$("#tl").onclick=function(){authTab("login")};$("#tr").onclick=function(){authTab("register")};
+$("#ago").onclick=authGo;$("#ap").onkeydown=function(e){if(e.key==="Enter")authGo()};
+$("#out").onclick=function(){F("/api/logout",{method:"POST"}).then(function(){location.reload()})};
+if(location.protocol.indexOf("http")===0){
+  $("#auth").hidden=false;
+  fetch("/api/me").then(function(r){
+    if(r.status===401){showAuth();return}
+    if(!r.ok)throw 0;
+    return r.json().then(function(d){me=d.user;boot()})
+  }).catch(function(){$("#auth").hidden=true;msg("Mode local : fiches gardées dans ce navigateur.")})
 }
 })();
 </script>
