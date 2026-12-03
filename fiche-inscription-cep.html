@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fiche d'inscription à l'examen du CEP</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2713%27%20fill%3D%27%23008751%27/%3E%3Crect%20x%3D%2713%27%20y%3D%279%27%20width%3D%2738%27%20height%3D%2746%27%20rx%3D%274%27%20fill%3D%27%23fff%27/%3E%3Crect%20x%3D%2713%27%20y%3D%279%27%20width%3D%2738%27%20height%3D%277%27%20rx%3D%273.5%27%20fill%3D%27%23fcd116%27/%3E%3Crect%20x%3D%2713%27%20y%3D%2716%27%20width%3D%2738%27%20height%3D%273%27%20fill%3D%27%23e8112d%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2742%27%20font-family%3D%27Arial%27%20font-weight%3D%27bold%27%20font-size%3D%2715%27%20text-anchor%3D%27middle%27%20fill%3D%27%23008751%27%3ECEP%3C/text%3E%3Crect%20x%3D%2720%27%20y%3D%2747%27%20width%3D%2724%27%20height%3D%272.5%27%20rx%3D%271.2%27%20fill%3D%27%23bbb%27/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="favicon.png">
+<link rel="apple-touch-icon" href="assets/img/favicon.png">
 <meta name="theme-color" content="#1f6f3f">
 <style>
   *{box-sizing:border-box}
@@ -145,6 +145,14 @@
   #aerr{color:#b3261e;font-size:13px;min-height:16px;margin-top:6px}
   #userbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 12px;background:#eef7f0;font-size:12px}
   @media print{#auth{display:none}}
+  .agent .sig.big{height:220px}
+  .sigimg .sg.dir{flex:none}
+  .sigimg .sg.dir.big{width:405px;height:178px;max-width:none}
+  .fin{font-size:12px;background:#eef7f0;border-radius:6px;padding:8px;margin-bottom:6px}
+  #warn{background:#fff3cd;color:#664d03;font-size:12px;padding:6px 12px}
+  #warn[hidden]{display:none}
+  #aretry{width:100%;padding:10px;border:0;border-radius:6px;background:#1f6f3f;color:#fff;font-size:15px;cursor:pointer}
+  #aretry[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -153,6 +161,7 @@
   <div class="abox">
     <h2>Fiches CEP — Bénin</h2>
     <div id="aload">Chargement…</div>
+    <button id="aretry" type="button" hidden>Réessayer</button>
     <div id="aforms" hidden>
       <div class="tabs"><a id="tl" class="on">Connexion</a><a id="tr">Créer un compte</a></div>
       <label id="rn" hidden>Nom complet<input id="an" type="text" autocomplete="name"></label>
@@ -166,6 +175,7 @@
 </div>
 <div class="dock" id="dock">
   <div class="dh"><strong>Saisie des fiches</strong><button type="button" id="tg">Réduire</button></div>
+  <div id="warn" hidden>⚠ Mode local, sans connexion. Pour la connexion : lance <b>node server.js</b> et ouvre http://localhost:3000</div>
   <div id="userbar" hidden><span id="who"></span><button type="button" id="out" class="alt">Déconnexion</button></div>
   <div class="db">
     <div class="tabs"><a id="t1" class="on">Saisie</a><a id="t2">Fiches (<span id="cnt">0</span>)</a></div>
@@ -184,7 +194,9 @@
       <div id="msg"></div>
     </div>
     <div id="v2" hidden>
+      <div class="fin"><b>Terminer :</b> quand toutes les fiches sont remplies, télécharge-les en un seul PDF (une fiche par page A4).</div>
       <div class="bar">
+        <button type="button" id="pdf">Télécharger tout en PDF</button>
         <button type="button" id="printAll">Imprimer toutes les fiches</button>
         <button type="button" id="json" class="alt">Sauvegarder (JSON)</button>
         <button type="button" id="csv" class="alt">Exporter (Excel)</button>
@@ -239,7 +251,7 @@
       <span class="f" style="margin-right:150px"><b style="text-decoration:none">Privée</b>&nbsp;<input type="checkbox" class="sq m2" name="privee" style="width:28px;height:17px"></span>
     </div>
     <div class="f"><b>NOM ET PRENOM DU DIRECTEUR :</b><input type="text" class="m2" name="directeur"></div>
-    <div class="f"><b>CONTACT TELEPHONIQUE DU DIRECTEUR :</b><input type="tel" class="m2" name="tel_dir"><span>/</span><input type="tel" class="m2" name="tel_dir2" style="max-width:110px"></div>
+    <div class="f"><b>CONTACT TELEPHONIQUE DU DIRECTEUR :</b><input type="tel" class="m2" name="tel_dir"><span style="padding:0 6px">/</span><input type="tel" class="m2" name="tel_dir2"></div>
   </div>
 
   <!-- CANDIDAT -->
@@ -313,11 +325,12 @@
 <script>
 (function(){
 /* Clés qui appartiennent à l'école / l'administration */
-var SCH=["ddemp","session","centre","commune","circ","ecole","statut","directeur","tel_dir","tel_dir2","certifie_a","certifie_le","etudie","code","collation","sig_directeur","sig_dir_img"];
+var SCH=["ddemp","session","centre","commune","circ","ecole","statut","directeur","tel_dir","tel_dir2","certifie_a","certifie_le","etudie","code","collation","sig_directeur","sig_dir_img","sigbig"];
 var OPT_VA="CEP + VA",OPT_E6="CEP + entrée en 6è";
+var BIG="Agrandie (+35 %)";
 var REM=["parent","sig_parent_img","sig_candidat","sig_cand_img","etudie","code","collation"];
 var G=[
- {s:1,f:[["ddemp","DDEMP du"],["session","Session de"],["centre","Centre de"],["commune","Commune de"],["circ","Circonscription scolaire de"],["ecole","Nom de l’école"],["statut","Statut de l’école",["Publique","Privée"]],["directeur","Nom et prénom du directeur"],["tel_dir","Contact du directeur","tel"],["tel_dir2","2e contact du directeur","tel"],["certifie_a","Certifié à"],["certifie_le","Certifié le"],["sig_directeur","Nom, prénom, signature du directeur"],["sig_dir_img","Signature / cachet du directeur (photo)","file"]]},
+ {s:1,f:[["ddemp","DDEMP du"],["session","Session de"],["centre","Centre de"],["commune","Commune de"],["circ","Circonscription scolaire de"],["ecole","Nom de l’école"],["statut","Statut de l’école",["Publique","Privée"]],["directeur","Nom et prénom du directeur"],["tel_dir","Contact du directeur","tel"],["tel_dir2","2e contact du directeur","tel"],["certifie_a","Certifié à"],["certifie_le","Certifié le"],["sig_directeur","Nom, prénom, signature du directeur"],["sig_dir_img","Signature / cachet du directeur (photo)","file"],["sigbig","Taille de la signature / du cachet",["Normale",BIG]]]},
  {t:"Candidat(e) et parent (propre à chaque fiche)",f:[["option","Option",[OPT_VA,OPT_E6]],["nom","Nom"],["prenoms","Prénoms"],["sexe","Sexe",["Masculin","Féminin"]],["naissance","Date et lieu de naissance"],["educmaster","Numéro Educmaster"],["etab1","Établissement choisi 1"],["etab2","Établissement choisi 2"],["etab3","Établissement choisi 3"],["residence","Résidence des parents"],["da","Dispense d’âge",["Oui","Non"]],["ds","Dispense de sport",["Oui","Non"]],["fait_a","Fait à"],["fait_le","Le"],["tel_parent","Contact du parent","tel"],["photo","Photo du candidat","file"]]}
 ];
 var $=function(s){return document.querySelector(s)};
@@ -397,7 +410,7 @@ function paint(root,r){
   root.querySelector(".o-va").classList.toggle("rayee",d.option===OPT_E6);
   root.querySelector(".o-e6").classList.toggle("rayee",d.option===OPT_VA);
   root.querySelector(".photo").innerHTML=d.photo?"<img src=\""+d.photo+"\" alt=\"\">":"Photo";
-  root.querySelectorAll(".sg").forEach(function(i){var u=d[i.dataset.i];if(u){i.src=u;i.style.display="block"}else{i.removeAttribute("src");i.style.display="none"}})
+  root.querySelectorAll(".sg").forEach(function(i){var u=d[i.dataset.i];if(u){i.src=u;i.style.display="block"}else{i.removeAttribute("src");i.style.display="none"}});var bg=d.sigbig===BIG;root.querySelector(".sg.dir").classList.toggle("big",bg);root.querySelector(".sig").classList.toggle("big",bg)
 }
 function show(){cur.mode=mode;paint($("#fiche"),cur)}
 
@@ -421,7 +434,9 @@ function fillPanel(){
 pan.addEventListener("input",function(ev){var e=ev.target,k=e.dataset.k;if(!k||e.type==="file")return;var t=T(k);t[k]=e.value;if(t===school)saveS();show()});
 pan.addEventListener("change",function(ev){
   var e=ev.target;if(e.type!=="file"||!e.files[0])return;var k=e.dataset.k;
-  small(e.files[0],k==="photo"?260:520,function(u){var t=T(k);t[k]=u;if(t===school)saveS();show();e.parentNode.classList.add("done")},k!=="photo")
+  small(e.files[0],k==="photo"?260:520,function(u){var t=T(k);t[k]=u;
+    if(k==="sig_dir_img")t.sigbig=confirm("Voulez-vous agrandir la signature et le cachet (+35 %) ?\n\nOK = Oui, agrandir   |   Annuler = Non, taille normale")?BIG:"Normale";
+    if(t===school)saveS();show();fillPanel()},k!=="photo")
 });
 document.querySelectorAll("input[name=mode]").forEach(function(r){r.onchange=function(){mode=r.value;fillPanel();show()}});
 
@@ -458,6 +473,54 @@ function doPrint(rs){
 }
 window.addEventListener("afterprint",function(){document.body.classList.remove("printing");$("#printZone").innerHTML=""});
 
+/* PDF : chaque fiche est dessinée en image A4, puis assemblée dans un fichier PDF */
+function b64u8(d){var t=atob(d.split(",")[1]),a=new Uint8Array(t.length);for(var i=0;i<t.length;i++)a[i]=t.charCodeAt(i);return a}
+function pdfBlob(pgs){
+  var enc=new TextEncoder(),parts=[],off=[],len=0,n=pgs.length,i,k,kids=[];
+  function add(x){var b=typeof x==="string"?enc.encode(x):x;parts.push(b);len+=b.length}
+  function obj(id,body){off[id]=len;add(id+" 0 obj\n"+body+"\nendobj\n")}
+  add("%PDF-1.4\n");for(i=0;i<n;i++)kids.push((3+i*3)+" 0 R");
+  obj(1,"<< /Type /Catalog /Pages 2 0 R >>");obj(2,"<< /Type /Pages /Kids ["+kids.join(" ")+"] /Count "+n+" >>");
+  for(i=0;i<n;i++){
+    var pg=3+i*3,cs="q 595.28 0 0 841.89 0 0 cm /Im0 Do Q";
+    obj(pg,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 "+(pg+2)+" 0 R >> >> /Contents "+(pg+1)+" 0 R >>");
+    obj(pg+1,"<< /Length "+cs.length+" >>\nstream\n"+cs+"\nendstream");
+    off[pg+2]=len;add((pg+2)+" 0 obj\n<< /Type /XObject /Subtype /Image /Width "+pgs[i].w+" /Height "+pgs[i].h+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+pgs[i].d.length+" >>\nstream\n");add(pgs[i].d);add("\nendstream\nendobj\n")
+  }
+  var N=2+n*3,xr=len;add("xref\n0 "+(N+1)+"\n0000000000 65535 f \n");
+  for(k=1;k<=N;k++)add(String(off[k]).padStart(10,"0")+" 00000 n \n");
+  add("trailer\n<< /Size "+(N+1)+" /Root 1 0 R >>\nstartxref\n"+xr+"\n%%EOF");
+  return new Blob(parts,{type:"application/pdf"})
+}
+function armData(){var i=document.querySelector("#fiche .arms img");if(!i||!i.naturalWidth)return "";var c=document.createElement("canvas");c.width=i.naturalWidth;c.height=i.naturalHeight;c.getContext("2d").drawImage(i,0,0);return c.toDataURL("image/png")}
+function rasterFiche(r,arm,cb,fail){
+  var hold=document.createElement("div");hold.style.cssText="position:fixed;left:-9999px;top:0;width:794px";
+  var c=$("#fiche").cloneNode(true);c.removeAttribute("id");c.style.cssText="margin:0;transform:none";paint(c,r);
+  c.querySelectorAll("input").forEach(function(i){if(i.type==="checkbox"){if(i.checked)i.setAttribute("checked","checked")}else i.setAttribute("value",i.value)});
+  var ai=c.querySelector(".arms img");if(ai){if(arm)ai.setAttribute("src",arm);else ai.remove()}
+  hold.appendChild(c);document.body.appendChild(hold);
+  var H=c.offsetHeight,xml=new XMLSerializer().serializeToString(c);document.body.removeChild(hold);
+  var css=[].map.call(document.querySelectorAll("style"),function(t){return t.textContent}).join("\n");
+  var svg="<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"794\" height=\""+H+"\"><foreignObject width=\"100%\" height=\"100%\"><div xmlns=\"http://www.w3.org/1999/xhtml\" style=\"font-family:Arial,Helvetica,sans-serif;color:#000;width:794px\"><style><![CDATA["+css+"]]></style>"+xml+"</div></foreignObject></svg>";
+  var im=new Image();
+  im.onload=function(){
+    try{var S=2,cv=document.createElement("canvas");cv.width=794*S;cv.height=1123*S;var x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,cv.width,cv.height);
+      var z=Math.min(749/794,1078/H)*0.99,w=794*z;x.drawImage(im,(794-w)/2*S,22*S,w*S,H*z*S);
+      cb({d:b64u8(cv.toDataURL("image/jpeg",0.92)),w:cv.width,h:cv.height})}catch(e){fail(e)}
+  };
+  im.onerror=fail;im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)
+}
+function makePdfAll(rs){
+  if(!rs.length){msg("Aucune fiche à télécharger.");tab(2);return}
+  var arm="";try{arm=armData()}catch(e){}
+  var out=[],i=0;msg("Création du PDF…");
+  (function next(){
+    if(i>=rs.length){var a=document.createElement("a");a.href=URL.createObjectURL(pdfBlob(out));a.download="fiches-cep.pdf";a.click();msg("PDF téléchargé : "+rs.length+" fiche(s).");return}
+    rasterFiche(rs[i],arm,function(o){out.push(o);i++;msg("Création du PDF… "+i+"/"+rs.length);setTimeout(next,10)},function(){
+      alert("Le téléchargement direct du PDF n’est pas possible sur ce navigateur. Dans la fenêtre d’impression qui va s’ouvrir, choisis « Enregistrer au format PDF ».");doPrint(rs)})
+  })()
+}
+
 /* Boutons */
 $("#save").onclick=function(){
   var d=eff(cur);
@@ -471,9 +534,10 @@ $("#newf").onclick=function(){cur=blank();fillPanel();show();msg("")};
 $("#printCur").onclick=function(){printRecs([{mode:mode,data:cur.data}])};
 $("#printAll").onclick=function(){printRecs(fiches)};
 $("#json").onclick=function(){fiches.length?dl("fiches-cep.json",JSON.stringify({fiches:fiches,school:school}),"application/json"):alert("Aucune fiche à sauvegarder.")};
+$("#pdf").onclick=function(){gate(function(){makePdfAll(fiches)})};
 $("#csv").onclick=function(){gate(exportX)};function exportX(){
   if(!fiches.length){alert("Aucune fiche à exporter.");return}
-  var keys=[];G.forEach(function(g){g.f.forEach(function(f){if(f[2]!=="file")keys.push(f)})});
+  var keys=[];G.forEach(function(g){g.f.forEach(function(f){if(f[2]!=="file"&&f[0]!=="sigbig")keys.push(f)})});
   var rows=[["N°"].concat(keys.map(function(f){return f[1]}))].concat(fiches.map(function(r,i){var d=eff(r);return [i+1].concat(keys.map(function(f){return d[f[0]]||""}))}));
   if(window.XLSX){
     var ws=XLSX.utils.aoa_to_sheet(rows);ws["!cols"]=rows[0].map(function(h){return {wch:Math.max(14,String(h).length+2)}});
@@ -512,20 +576,28 @@ function boot(){
 function authTab(k){am=k;$("#tl").classList.toggle("on",k==="login");$("#tr").classList.toggle("on",k==="register");$("#rn").hidden=$("#rr").hidden=k==="login";$("#ago").textContent=k==="login"?"Se connecter":"Créer mon compte";$("#aerr").textContent=""}
 function authGo(){
   var b={email:$("#ae").value,password:$("#ap").value};if(am==="register"){b.name=$("#an").value;b.role=$("#ar").value}
-  F("/api/"+am,{method:"POST",body:JSON.stringify(b)}).then(function(r){return r.json().then(function(d){
+  F("/api/"+am,{method:"POST",body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return {error:"Réponse inattendue du serveur : arrête-le (Ctrl + C) et relance node server.js."}}).then(function(d){
     if(!r.ok){$("#aerr").textContent=d.error||"Erreur";return}
     me=d.user;$("#ap").value="";boot()})}).catch(function(){$("#aerr").textContent="Serveur injoignable."})
 }
 $("#tl").onclick=function(){authTab("login")};$("#tr").onclick=function(){authTab("register")};
 $("#ago").onclick=authGo;$("#ap").onkeydown=function(e){if(e.key==="Enter")authGo()};
 $("#out").onclick=function(){F("/api/logout",{method:"POST"}).then(function(){location.reload()})};
+function noServer(){
+  if(location.protocol.indexOf("http")===0){
+    $("#aload").innerHTML="Le serveur de connexion est introuvable.<br><br>Si tu es en local : arrête l’ancien serveur (Ctrl + C dans le terminal), relance <b>node server.js</b>, puis ouvre <b>http://localhost:3000</b>.";
+    $("#aload").hidden=false;$("#aforms").hidden=true;$("#aretry").hidden=false;$("#auth").hidden=false
+  }else $("#warn").hidden=false
+}
+$("#aretry").onclick=function(){location.reload()};
+if(location.protocol.indexOf("http")!==0)noServer();
 if(location.protocol.indexOf("http")===0){
   $("#auth").hidden=false;
   fetch("/api/me").then(function(r){
     if(r.status===401){showAuth();return}
     if(!r.ok)throw 0;
     return r.json().then(function(d){me=d.user;boot()})
-  }).catch(function(){$("#auth").hidden=true;msg("Mode local : fiches gardées dans ce navigateur.")})
+  }).catch(noServer)
 }
 })();
 </script>
